@@ -72,13 +72,13 @@ To set up a development environment, please follow these steps:
 
 4. Run the app
    
-    ```shell
-    npm run dev
+     ```shell
+    netlify dev
     ```
 
     Project will be running in the browser.
 
-    Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+    Open [http://localhost:8888](http://localhost:8888) to view it in your browser.
 
 ## Issues
 

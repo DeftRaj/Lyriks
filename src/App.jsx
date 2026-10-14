@@ -3,7 +3,7 @@ import { Route, Routes } from 'react-router-dom';
 import { useState } from "react";
 
 import { Searchbar, Sidebar, MusicPlayer, TopPlay, Header, MobileMenuButton } from './components';
-import { ArtistDetails, TopArtists, AroundYou, Discover, Search, SongDetails, TopCharts } from './pages';
+import { ArtistDetails, TopArtists, Discover, Search, SongDetails, TopCharts } from './pages';
 
 const App = () => {
   const { activeSong } = useSelector((state) => state.player);
@@ -27,19 +27,21 @@ const App = () => {
         </div> */}
         
 
-        <div className="px-6 pt-[8px] h-screen overflow-y-auto hide-scrollbar flex xl:flex-row flex-col-reverse">
+        <div className="px-6 pt-[8px] h-screen overflow-y-auto hide-scrollbar flex xl:flex-row flex-col">
           <div className="flex-1 h-fit pb-40">
             <Routes>
               <Route path="/" element={<Discover />} />
               <Route path="/top-artists" element={<TopArtists />} />
               <Route path="/top-charts" element={<TopCharts />} />
-              <Route path="/around-you" element={<AroundYou />} />
               <Route path="/artists/:id" element={<ArtistDetails />} />
               <Route path="/songs/:songid" element={<SongDetails />} />
+              <Route path="/search" element={<Search />} />
               <Route path="/search/:searchTerm" element={<Search />} />
             </Routes>
           </div>
-          <div className="xl:sticky relative top-0 h-fit">
+          <div className={`xl:sticky relative top-0 h-fit order-first xl:order-none
+            xl:max-h-[calc(100vh_-_80px)] xl:overflow-y-auto hide-scrollbar
+            ${activeSong?.title ? "xl:pb-32" : ""}`}>
             <TopPlay />
           </div>
         </div>
