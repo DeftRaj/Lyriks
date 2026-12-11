@@ -27,7 +27,7 @@ const Sidebar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
   return(
     <>
       <div className="md:flex hidden flex-col w-[200px] 
-      py-6 px-4 bg-[#191624] ">
+      py-6 px-4 bg-[#251757] ">
           <img src={logo} alt="logo" className = " w-full h-9 object-contain" />
           <NavLinks/>
       </div>

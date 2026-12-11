@@ -48,7 +48,7 @@ const Discover = () => {
           <select
             value={selectedGenre}
             onChange={(e) => setSelectedGenre(e.target.value)}
-            className="bg-black text-gray-300 p-3 text-sm rounded-lg outline-none">
+            className=" bg-[#221b8f]  text-gray-300 p-3 mt-5 sm:mt-0 text-sm rounded-lg outline-none">
             {genreOptions.map((genre) => (
               <option key={genre} value={genre}>
                 {genre}
@@ -58,7 +58,7 @@ const Discover = () => {
 
         </div>
 
-        <div className="flex flex-wrap sm:justify-start justify-center gap-8">
+        <div className="flex flex-wrap sm:justify-start justify-center gap-6">
           {filteredSongs.map((song, i) => (
             <SongCard
               key={song?.key}

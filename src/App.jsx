@@ -8,27 +8,23 @@ import { ArtistDetails, TopArtists, Discover, Search, SongDetails, TopCharts } f
 const App = () => {
   const { activeSong } = useSelector((state) => state.player);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  return (
-    <div className="relative flex min-h-screen">
-      <Sidebar
-          mobileMenuOpen={mobileMenuOpen}
-          setMobileMenuOpen={setMobileMenuOpen}
-      />
-      <div className="flex-1 flex flex-col bg-gradient-to-br from-black to-[#121286]">
-        <Header>
-            <MobileMenuButton
-              mobileMenuOpen={mobileMenuOpen}
-              setMobileMenuOpen={setMobileMenuOpen}
-            />
-        </Header>
-        {/* <div className="sticky top-0 z-30 h-[72px] flex items-center bg-gradient-to-br
-          from-black to-[#121276] shrink-0">
-            <Searchbar />
-        </div> */}
-        
 
-        <div className="px-6 pt-[8px] h-screen overflow-y-auto hide-scrollbar flex xl:flex-row flex-col">
-          <div className="flex-1 h-fit pb-40">
+  return (
+    <div className="relative flex h-screen w-full overflow-hidden bg-[#121286]">
+      <Sidebar
+        mobileMenuOpen={mobileMenuOpen}
+        setMobileMenuOpen={setMobileMenuOpen}
+      />
+      <div className="flex-1 min-w-0 flex flex-col bg-gradient-to-br from-black to-[#121286]">
+        <Header>
+          <MobileMenuButton
+            mobileMenuOpen={mobileMenuOpen}
+            setMobileMenuOpen={setMobileMenuOpen}
+          />
+        </Header>
+
+        <div className="px-6 pt-[8px] flex-1 overflow-y-auto overflow-x-hidden hide-scrollbar flex xl:flex-row flex-col">
+          <div className="flex-1 min-w-0 h-fit pb-40">
             <Routes>
               <Route path="/" element={<Discover />} />
               <Route path="/top-artists" element={<TopArtists />} />
@@ -39,9 +35,11 @@ const App = () => {
               <Route path="/search/:searchTerm" element={<Search />} />
             </Routes>
           </div>
-          <div className={`xl:sticky relative top-0 h-fit order-first xl:order-none
-            xl:max-h-[calc(100vh_-_80px)] xl:overflow-y-auto hide-scrollbar
-            ${activeSong?.title ? "xl:pb-32" : ""}`}>
+          <div
+            className={`xl:sticky relative top-0 w-full xl:w-auto min-w-0 h-fit xl:h-[calc(100vh_-_80px)] order-first xl:order-none
+            xl:overflow-y-auto hide-scrollbar
+            ${activeSong?.title ? "xl:pb-32" : ""}`}
+          >
             <TopPlay />
           </div>
         </div>

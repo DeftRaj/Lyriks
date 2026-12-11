@@ -1,6 +1,8 @@
-# Project Lyrics
+# Project Lyriks
 
 Develop an elegant React.js Music Application. 
+
+To visit the deployed site [Click here](https://playlyriks.netlify.app/)
 
 Check out the complete project requirements [here](https://docs.google.com/document/d/13PeFwRlPEhMw_HPyrIrInvQuKaVWnpNmcv-y3NA208s/edit?usp=sharing)
 
